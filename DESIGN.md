@@ -271,11 +271,14 @@ There are two pods. Neither one alone both runs the code and decides.
 - **Stage one, untrusted.** It generates the check's 256 paths from the house's hidden input, then runs the head (the
   staged `/base`) and the candidate, each in its own child process under node's permission model, which reads only
   its strategy directory. On each path the strategy is loaded in a fresh context with code generation from strings
-  off.
+  off. Every 32 paths a new process takes over, so what earlier paths left in memory never adds up. If a process dies,
+  or misses a time limit while it holds earlier paths, the path it was on runs again alone in a new one, and only a
+  failure there counts against the strategy.
   - The runner writes one hour, waits for that hour's answer, then writes the next. So a path's future is never in
     the strategy's memory or readable by it.
   - Only JSON text crosses the boundary.
-  - Every run is inside per-load, per-hour and whole-run time budgets (10 s, 10 s and 1,100 s).
+  - Every run is inside per-load, per-hour and whole-run time budgets (10 s, 10 s and 1,100 s). The
+    current head's own run has 15% more than the whole-run time, 1,265 s.
 - **The runs.** A check is two runs, three for a candidate worth crediting, one at a time:
   - **The head, once.** Its determinism is proven where it is the tree under check: the whole-tree check runs the
     head twice and holds the two runs equal. The sandbox takes the clock, the randomness and shared memory away, so
