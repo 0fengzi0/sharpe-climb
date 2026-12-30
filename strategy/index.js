@@ -30,7 +30,7 @@ const L2_EXIT_MULT = 0.35;
 const MIN_WARMUP = 168;
 const OUTER_HEAD_W = 0.3;
 const RAW_HEAD_W = 0.5;
-const FINAL_SCALE = 1.2; // joint book is gross-shy (mean ~0.53); scale toward the cap
+const FINAL_SCALE = 1.15; // joint book is gross-shy (mean ~0.53); scale toward the cap
 
 function estimateCost(symbol, bar) {
   const fee = FEE_BPS[symbol] ?? 4;
